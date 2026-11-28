@@ -1,16 +1,56 @@
-# React + Vite
+# Pulsea — экран ресепшена
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Экран администратора фитнес-клуба: поиск клиента, просмотр абонемента, отметка посещения и продажа нового абонемента.
 
-Currently, two official plugins are available:
+Бэкенда нет: данные берутся из `src/data.js` и хранятся в состоянии приложения.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Стек
 
-## React Compiler
+- React + Vite
+- JavaScript
+- CSS
+- Состояние: `useState`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Запуск
 
-## Expanding the Oxlint configuration
+Нужен Node.js 20+.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+Открыть http://127.0.0.1:5173
+
+Сборка: `npm run build`, просмотр сборки: `npm run preview`.
+
+## Что сделано
+
+- **Список клиентов с поиском** по имени или телефону — фильтрация при вводе, без кнопки.
+- **Карточка клиента** открывается по клику в списке:
+  - тариф, дата окончания и остаток занятий (у безлимита — «Безлимит»);
+  - статус: «Активен», «Истёк», «Занятия закончились» или «Нет абонемента»;
+  - история посещений, новые сверху.
+- **Отметить посещение** — списывает одно занятие и добавляет сегодняшнюю дату в историю. У безлимита занятия не списываются. Без активного абонемента кнопка неактивна, рядом подсказка «Нет активного абонемента».
+- **Продажа абонемента** — доступна, только если нет активного. Новый абонемент действует с сегодняшнего дня на срок тарифа.
+- **Адаптив** — от 375 px до десктопа: на десктопе список и карточка в две колонки, на телефоне в одну.
+- **Бонус:** данные сохраняются в `localStorage` и не пропадают после перезагрузки. Чтобы вернуть исходные моки, удалите ключ `clients` в DevTools → Application → Local Storage.
+
+## Правила статуса абонемента
+
+1. Нет абонемента → «Нет абонемента»
+2. Дата окончания раньше сегодняшней → «Истёк»
+3. Осталось 0 занятий → «Занятия закончились»
+4. Иначе → «Активен»
+
+У безлимита `visitsLeft = null`, поэтому занятия у него не заканчиваются.
+
+## Структура
+
+```
+src/
+  data.js    моки тарифов и клиентов
+  utils.js   даты, статус абонемента, поиск тарифа
+  App.jsx    состояние, список, карточка, посещение и продажа
+  index.css  стили и адаптив
+```
