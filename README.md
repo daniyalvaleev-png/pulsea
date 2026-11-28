@@ -19,7 +19,7 @@
 npm install
 npm run dev
 ```
-
+**Демо:** https://pulsea-pi.vercel.app
 Открыть http://127.0.0.1:5173
 
 Сборка: `npm run build`, просмотр сборки: `npm run preview`.
